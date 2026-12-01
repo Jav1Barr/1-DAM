@@ -81,8 +81,8 @@ public class Libro {
 		return precioRebaja;
 	}
 
-	public Double precioConIVA(Double precio) {
-		Double precioIVA = precio * 1.21;
-		return precioIVA;
+	public Double precioConIva(Double precio) {
+		Double precioIva = precio * 1.21;
+		return precioIva;
 	}
 }
