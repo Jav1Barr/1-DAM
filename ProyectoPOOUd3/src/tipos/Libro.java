@@ -1,7 +1,7 @@
 package tipos;
 
-public class Libro {
-	private final Integer codLibro;
+public class Libro { // creamos la clase libro
+	private final Integer codLibro; //indicamos los atributos que va a tener
 	private String titulo;
 	private String genero;
 	private String autor;
@@ -12,7 +12,7 @@ public class Libro {
 	private Double precio;
 
 	public Libro(Integer codLibro, String titulo, String genero, String autor, String editorial, Integer nPaginas,
-			Boolean tapaDura, Double precio) {
+			Boolean tapaDura, Double precio) { //iniciamos el constructor 
 		this.codLibro = codLibro;
 		this.titulo = titulo;
 		this.genero = genero;
@@ -23,7 +23,7 @@ public class Libro {
 		this.unidadesVendidas = 0;
 		this.precio = precio;
 	}
-
+		//Lista de getters y setters (inicio)
 	public Integer getcodLibro() {
 		return codLibro;
 	}
@@ -71,17 +71,18 @@ public class Libro {
 	public void setprecio(Double precio) {
 		this.precio = precio;
 	}
+	//Lista de getters y setters (final)
 
-	public String toString() {
+	public String toString() { //funcion resumen de cada libro
 		return "libro [ " + titulo + ", " + nPaginas + ", " + genero + "]";
 	}
 
-	public Double LibroMitadPrecio(Double precio) {
+	public static Double LibroMitadPrecio(Double precio) { // libro rebajado 50%
 		Double precioRebaja = precio * 0.5;
 		return precioRebaja;
 	}
 
-	public Double precioConIva(Double precio) {
+	public static Double precioConIva(Double precio) { // libro con IVA
 		Double precioIva = precio * 1.21;
 		return precioIva;
 	}
