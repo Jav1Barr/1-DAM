@@ -77,13 +77,16 @@ public class Libro { // creamos la clase libro
 		return "libro [ " + titulo + ", " + nPaginas + ", " + genero + "]";
 	}
 
-	public static Double LibroMitadPrecio(Double precio) { // libro rebajado 50%
+	public Double LibroMitadPrecio(Double precio) { // libro rebajado 50%
 		Double precioRebaja = precio * 0.5;
 		return precioRebaja;
 	}
 
-	public static Double precioConIva(Double precio) { // libro con IVA
+	public Double precioConIva(Double precio) { // libro con IVA
 		Double precioIva = precio * 1.21;
 		return precioIva;
+	}
+	public void CantidadDeLibrosVendidos(Integer cantidad) {
+		unidadesVendidas += cantidad;
 	}
 }

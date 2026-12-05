@@ -2,7 +2,7 @@ package tipos;
 
 import java.util.ArrayList;
 import java.util.List;
-import tipos.Libro;
+import java.math.*;
 
 public class Libreria {
 	private final String nombre;
@@ -57,7 +57,7 @@ public class Libreria {
 	public int getNumeroLibros() {
 		return libros.size();
 	}
-	public List<Libro> getLibrosConMasPaginas(int limite) {
+	public List<Libro> getLibrosConMasPaginas(int limite) { //al pasar List libros lo que decimos es lo que devuelve la fucion en este caso una lista 
         List<Libro> resultado = new ArrayList<>();
 		for (Libro libro : libros) {
 			if (libro.getnPaginas() > limite ) {
@@ -66,5 +66,42 @@ public class Libreria {
 		}
 		return new ArrayList<>(libros); // libros es lista 
 	}
-
+	public List<Libro> getLibrosDeTapaDura(){
+        List<Libro> resultado = new ArrayList<>(); // Creamos una lista de libros llamada resultado
+        for (Libro libro : libros) { //recorremo la lista de tipo Libro, con la variable libro de la lista llamada Libros
+        	if (libro.getTapaDura() == true) {
+        		resultado.add(libro);
+        	}
+        }
+		
+		return new ArrayList<>(resultado);
+	}
+	public Libro getLibroMasVendido(){
+		Libro masVendido = null;
+		for (Libro libro : libros) {
+			if(masVendido == null || libro.getUnidadesVendidas() > masVendido.getUnidadesVendidas()) {
+				masVendido = libro;
+			}
+		}
+		return masVendido;
+	}
+	public int getUnidadesDelLibroMasVendido() {
+		return getLibroMasVendido().getUnidadesVendidas();
+	}
+	public Double getMediaDeLibrosVendidos() {
+		Double resultado = 0.0;
+		for (Libro libro : libros) {
+			resultado += libro.getUnidadesVendidas();
+		}
+		resultado /= libros.size();
+		
+		return (double) Math.round(resultado *100)/100;
+	}
+	public Double GetIngresosTotalesDeLaLibreria() { //Cuanto ha ingresado de manera bruta la libreria
+		Double ingresosTotales = 0.0;
+		for (Libro libro : libros) {
+			ingresosTotales += libro.getprecio() * libro.getUnidadesVendidas();
+		}
+		return (double) Math.round(ingresosTotales * 100) / 100 ;
+	}
 }
