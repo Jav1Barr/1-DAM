@@ -104,4 +104,58 @@ public class Libreria {
 		}
 		return (double) Math.round(ingresosTotales * 100) / 100 ;
 	}
+	public String clasificarLibro(Integer nPaginas) {
+	    String clasificacion;
+	    if (nPaginas == null || nPaginas <= 0) {
+	        clasificacion = "Inválido";
+	    } else if (nPaginas < 250) {
+	        clasificacion = "Corto";
+	    } else if (nPaginas < 500) {
+	        clasificacion = "Normal";
+	    } else {
+	        clasificacion = "Largo";
+	    }
+	    return clasificacion;
+	}
+	public String clasificarLibroPorCodigo(Integer codLibro) {
+		Libro libro = buscarLibro(codLibro);
+		String clasificacion = "";
+		if (libro == null) {
+			clasificacion = "No existe";
+		}else {
+			clasificacion = clasificarLibro(libro.getnPaginas());
+		}
+		return clasificacion;
+	}
+	public Libro primerLibroMasVendido( Integer minimoVentas) {
+		Libro resultado = null;
+		for (Libro libro : libros) {
+			if (libro.getUnidadesVendidas() >= minimoVentas) {
+				resultado = libro;
+			}else {
+				resultado =null;
+			}
+		}
+		return resultado;
+	}
+	public Integer sumarPaginas(Integer posicion) {
+		Integer res = 0;
+		if (posicion < 0) {
+			res = 0;
+		}else {
+		 res = libros.get(posicion).getnPaginas() + sumarPaginas(posicion - 1);
+		}
+		return res;
+	}
+	
+	public Boolean CatalogoCasiCreciente() {
+		boolean res = true;
+		for (int i = 1; i < libros.size() ; i++) {
+			if (libros.get(i).getprecio() <  libros.get( i -1).getprecio()) {
+				res =false;
+				break;
+			}
+		}
+		return res;
+	}
 }
