@@ -86,7 +86,7 @@ public class Libro { // creamos la clase libro
 		Double precioIva = precio * 1.21;
 		return precioIva;
 	}
-	public void CantidadDeLibrosVendidos(Integer cantidad) {
+	public void CantidadDeLibrosVendidos(Integer cantidad) { //La cantidad de libros que se han vendido
 		unidadesVendidas += cantidad;
 	}
 }
