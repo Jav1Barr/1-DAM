@@ -16,10 +16,7 @@ public class Videojuego {
 	}
 
 	public Videojuego(String codigo, String titulo) {
-		this.codigo = codigo;
-		this.titulo = titulo;
-		this.minutosJugados = 0;
-		this.completado = false;
+		this(codigo, titulo, 0, false); // Segundo constructor iniciando minutos a 0 y completado false
 	}
 
 	public String getTitulo() {
@@ -43,8 +40,8 @@ public class Videojuego {
 	}
 	
 	public void jugar(Integer minutos) {
-		if (minutos > 0 && !this.completado) {
-		 this.minutosJugados += minutos;
+		if (minutos > 0 && !completado) {
+		 minutosJugados += minutos;
 		}
 	}
 	public void completar() {
